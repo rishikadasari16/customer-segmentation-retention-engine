@@ -52,3 +52,8 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Dashboard architecture
+- Keep analytics types, sample data, browser API services, shared dashboard controls and route pages separate so Python responses can replace demo data without UI rewrites.
+- Never calculate customer analytics in browser code; the configurable Python service owns analysis and workbook processing.
+- Use the shared root dashboard shell and one typed content route per navigation destination so navigation and page metadata remain consistent.

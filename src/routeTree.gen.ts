@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtRiskRouteImport } from './routes/at-risk'
+import { Route as CustomersRouteImport } from './routes/customers'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as RetentionRouteImport } from './routes/retention'
+import { Route as RfmRouteImport } from './routes/rfm'
+import { Route as SegmentationRouteImport } from './routes/segmentation'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtRiskRoute = AtRiskRouteImport.update({
+  id: '/at-risk',
+  path: '/at-risk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomersRoute = CustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RetentionRoute = RetentionRouteImport.update({
+  id: '/retention',
+  path: '/retention',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RfmRoute = RfmRouteImport.update({
+  id: '/rfm',
+  path: '/rfm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SegmentationRoute = SegmentationRouteImport.update({
+  id: '/segmentation',
+  path: '/segmentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/at-risk': typeof AtRiskRoute
+  '/customers': typeof CustomersRoute
+  '/reports': typeof ReportsRoute
+  '/retention': typeof RetentionRoute
+  '/rfm': typeof RfmRoute
+  '/segmentation': typeof SegmentationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/at-risk': typeof AtRiskRoute
+  '/customers': typeof CustomersRoute
+  '/reports': typeof ReportsRoute
+  '/retention': typeof RetentionRoute
+  '/rfm': typeof RfmRoute
+  '/segmentation': typeof SegmentationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/at-risk': typeof AtRiskRoute
+  '/customers': typeof CustomersRoute
+  '/reports': typeof ReportsRoute
+  '/retention': typeof RetentionRoute
+  '/rfm': typeof RfmRoute
+  '/segmentation': typeof SegmentationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/at-risk'
+    | '/customers'
+    | '/reports'
+    | '/retention'
+    | '/rfm'
+    | '/segmentation'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/at-risk'
+    | '/customers'
+    | '/reports'
+    | '/retention'
+    | '/rfm'
+    | '/segmentation'
+  id:
+    | '__root__'
+    | '/'
+    | '/at-risk'
+    | '/customers'
+    | '/reports'
+    | '/retention'
+    | '/rfm'
+    | '/segmentation'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtRiskRoute: typeof AtRiskRoute
+  CustomersRoute: typeof CustomersRoute
+  ReportsRoute: typeof ReportsRoute
+  RetentionRoute: typeof RetentionRoute
+  RfmRoute: typeof RfmRoute
+  SegmentationRoute: typeof SegmentationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/at-risk': {
+      id: '/at-risk'
+      path: '/at-risk'
+      fullPath: '/at-risk'
+      preLoaderRoute: typeof AtRiskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customers': {
+      id: '/customers'
+      path: '/customers'
+      fullPath: '/customers'
+      preLoaderRoute: typeof CustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/retention': {
+      id: '/retention'
+      path: '/retention'
+      fullPath: '/retention'
+      preLoaderRoute: typeof RetentionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rfm': {
+      id: '/rfm'
+      path: '/rfm'
+      fullPath: '/rfm'
+      preLoaderRoute: typeof RfmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/segmentation': {
+      id: '/segmentation'
+      path: '/segmentation'
+      fullPath: '/segmentation'
+      preLoaderRoute: typeof SegmentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtRiskRoute: AtRiskRoute,
+  CustomersRoute: CustomersRoute,
+  ReportsRoute: ReportsRoute,
+  RetentionRoute: RetentionRoute,
+  RfmRoute: RfmRoute,
+  SegmentationRoute: SegmentationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
